@@ -1,0 +1,66 @@
+# pyproject.toml
+[tool.poetry]
+name = "fastapi_template"
+version = "0.1.0"
+description = "Modular Async Backend with FastAPI and SQLAlchemy"
+authors = ["Your Name <you@example.com>"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.108.0"
+uvicorn = {extras = ["standard"], version = "^0.25.0"}
+pydantic = "^2.5.3"
+pydantic-settings = "^2.1.0"
+sqlalchemy = "^2.0.25"
+asyncpg = "^0.30.0"
+alembic = "^1.13.1"
+celery = {extras = ["sqs"], version = "^5.3.6"}
+boto3 = "^1.34.1"
+httpx = "^0.26.0"
+email-validator = "^2.1.0"
+greenlet = "^3.0.0"
+aiosqlite = "^0.22.0"
+prometheus-client = "^0.19.0"
+python-multipart = "^0.0.6"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.4"
+pytest-asyncio = "^0.23.3"
+pytest-mock = "^3.12.0"
+pytest-cov = "^4.1.0"
+black = "^23.12.0"
+isort = "^5.13.0"
+ruff = "^0.1.9"
+mypy = "^1.8.0"
+bandit = "^1.7.6"
+safety = "^3.0.0"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip_gitignore = false
+known_first_party = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "W", "F", "I", "C", "B", "UP"]
+ignore = ["E501", "B008", "C901", "E402", "UP007", "B904"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
